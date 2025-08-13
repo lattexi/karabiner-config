@@ -1,0 +1,523 @@
+{
+  "profiles": [
+    {
+      "complex_modifications": {
+        "parameters": {
+          "basic.to_if_alone_timeout_milliseconds": 200,
+          "basic.to_if_held_down_threshold_milliseconds": 200
+        },
+        "rules": [
+          {
+            "description": "Remap Tab to Hyper key when held, Tab when tapped",
+            "manipulators": [
+              {
+                "from": { "key_code": "tab" },
+                "to": [
+                  {
+                    "set_variable": { "name": "hyper", "value": 1 }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "set_variable": { "name": "hyper", "value": 0 }
+                  }
+                ],
+                "to_if_alone": [{ "key_code": "tab" }],
+                "type": "basic"
+              }
+            ]
+          },
+          {
+            "description": "Apps",
+            "manipulators": [
+              {
+                "description": "Open Terminal",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "left_command",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'Terminal'" }],
+                "type": "basic"
+              },
+              {
+                "description": "Open Finder",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "f",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'Finder'" }],
+                "type": "basic"
+              },
+              {
+                "description": "Open VS Code",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "w",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'Visual Studio Code'" }],
+                "type": "basic"
+              },
+              {
+                "description": "Open Safari",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "q",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'Safari'" }],
+                "type": "basic"
+              },
+              {
+                "description": "Open Chrome",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "a",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'Google Chrome'" }],
+                "type": "basic"
+              },
+              {
+                "description": "Open Activity Monitor",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "left_control",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'Activity Monitor'" }],
+                "type": "basic"
+              },
+              {
+                "description": "Open ChatGPT",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "s",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'ChatGPT'" }],
+                "type": "basic"
+              },
+              {
+                "description": "Open Postman",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "e",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'Postman'" }],
+                "type": "basic"
+              },
+              {
+                "description": "Open Discord",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "x",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'Discord'" }],
+                "type": "basic"
+              },
+              {
+                "description": "Open Settings",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "left_option",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'System Settings'" }],
+                "type": "basic"
+              }
+            ]
+          },
+          {
+            "description": "Windows",
+            "manipulators": [
+              {
+                "description": "Fullscreen",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "return_or_enter",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=maximize"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Left Half",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=left-half"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Right Half",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=right-half"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Top Left",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "p",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=top-left"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Maximize",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "spacebar",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=maximize"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Top Right",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "open_bracket",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=top-right"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Bottom Left",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "semicolon",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=bottom-left"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Bottom Right",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "quote",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=bottom-right"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Next Display",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "right_command",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=next-display"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Hyper + Right Option → app next window",
+                "conditions": [
+                  { "type": "variable_if", "name": "hyper", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "left_option",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "key_code": "grave_accent_and_tilde",
+                    "modifiers": ["left_control"]
+                  },
+                  {
+                    "key_code": "equal_sign",
+                    "modifiers": ["left_command", "left_shift"]
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Smaller",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "equal_sign",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=smaller"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Larger",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "hyphen",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=larger"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "First Two Thirds",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "right_shift",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=first-two-thirds"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Last Two Thirds",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "down_arrow",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=last-two-thirds"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "First third",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "comma",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=first-third"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Center third",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "period",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=center-third"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Last third",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "slash",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -g rectangle://execute-action?name=last-third"
+                  }
+                ],
+                "type": "basic"
+              }
+            ]
+          },
+          {
+            "description": "Workspaces",
+            "manipulators": [
+              {
+                "description": "Open karabiner elements config",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "0",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -a 'Safari' 'https://github.com/rxhanson/Rectangle?tab=readme-ov-file#execute-an-action-by-url'; sleep 0.2; open -g rectangle://execute-action?name=last-third; cd $HOME/.config/karabiner && /usr/local/bin/code .; sleep 0.2; open -g rectangle://execute-action?name=first-two-thirds"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Open projects in terminal",
+                "conditions": [
+                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                ],
+                "from": {
+                  "key_code": "3",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "open -a Terminal ~/Documents/Code"
+                  }
+                ],
+                "type": "basic"
+              }
+            ]
+          }
+        ]
+      },
+      "simple_modifications": [
+        {
+          "from": { "key_code": "grave_accent_and_tilde" },
+          "to": [{ "key_code": "non_us_backslash", "modifiers": ["any"] }]
+        },
+        {
+          "from": { "key_code": "non_us_backslash" },
+          "to": [{ "key_code": "grave_accent_and_tilde", "modifiers": ["any"] }]
+        }
+      ],
+      "devices": [
+        {
+          "identifiers": {
+            "is_keyboard": true,
+            "is_pointing_device": true,
+            "product_id": 6985,
+            "vendor_id": 6940
+          },
+          "ignore": false,
+          "is_ide_device": true,
+          "is_keyboard": true,
+          "product_id": 6985,
+          "simple_modifications": [
+            {
+              "from": { "key_code": "left_command" },
+              "to": [{ "key_code": "left_option" }]
+            },
+            {
+              "from": { "key_code": "left_option" },
+              "to": [{ "key_code": "left_command" }]
+            },
+            {
+              "from": { "key_code": "right_command" },
+              "to": [{ "key_code": "right_option" }]
+            },
+            {
+              "from": { "key_code": "right_option" },
+              "to": [{ "key_code": "right_command" }]
+            }
+          ]
+        }
+      ],
+      "name": "Default profile",
+      "selected": true,
+      "virtual_hid_keyboard": { "keyboard_type_v2": "iso" }
+    }
+  ]
+}
