@@ -14,12 +14,18 @@
                 "from": { "key_code": "tab" },
                 "to": [
                   {
-                    "set_variable": { "name": "hyper", "value": 1 }
+                    "set_variable": {
+                      "name": "hyper",
+                      "value": 1
+                    }
                   }
                 ],
                 "to_after_key_up": [
                   {
-                    "set_variable": { "name": "hyper", "value": 0 }
+                    "set_variable": {
+                      "name": "hyper",
+                      "value": 0
+                    }
                   }
                 ],
                 "to_if_alone": [{ "key_code": "tab" }],
@@ -31,22 +37,30 @@
             "description": "Apps",
             "manipulators": [
               {
-                "description": "Open Terminal",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open Terminal",
                 "from": {
-                  "key_code": "left_command",
+                  "key_code": "z",
                   "modifiers": { "optional": ["any"] }
                 },
                 "to": [{ "shell_command": "open -a 'Terminal'" }],
                 "type": "basic"
               },
               {
-                "description": "Open Finder",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open Finder",
                 "from": {
                   "key_code": "f",
                   "modifiers": { "optional": ["any"] }
@@ -55,10 +69,14 @@
                 "type": "basic"
               },
               {
-                "description": "Open VS Code",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open VS Code",
                 "from": {
                   "key_code": "w",
                   "modifiers": { "optional": ["any"] }
@@ -67,10 +85,14 @@
                 "type": "basic"
               },
               {
-                "description": "Open Safari",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open Safari",
                 "from": {
                   "key_code": "q",
                   "modifiers": { "optional": ["any"] }
@@ -79,10 +101,14 @@
                 "type": "basic"
               },
               {
-                "description": "Open Chrome",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open Chrome",
                 "from": {
                   "key_code": "a",
                   "modifiers": { "optional": ["any"] }
@@ -91,22 +117,30 @@
                 "type": "basic"
               },
               {
-                "description": "Open Activity Monitor",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open Activity Monitor",
                 "from": {
-                  "key_code": "left_control",
+                  "key_code": "g",
                   "modifiers": { "optional": ["any"] }
                 },
                 "to": [{ "shell_command": "open -a 'Activity Monitor'" }],
                 "type": "basic"
               },
               {
-                "description": "Open ChatGPT",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open ChatGPT",
                 "from": {
                   "key_code": "s",
                   "modifiers": { "optional": ["any"] }
@@ -115,10 +149,14 @@
                 "type": "basic"
               },
               {
-                "description": "Open Postman",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open Postman",
                 "from": {
                   "key_code": "e",
                   "modifiers": { "optional": ["any"] }
@@ -127,10 +165,14 @@
                 "type": "basic"
               },
               {
-                "description": "Open Discord",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open Discord",
                 "from": {
                   "key_code": "x",
                   "modifiers": { "optional": ["any"] }
@@ -139,15 +181,55 @@
                 "type": "basic"
               },
               {
-                "description": "Open Settings",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open Settings",
                 "from": {
-                  "key_code": "left_option",
+                  "apple_vendor_top_case_key_code": "keyboard_fn",
                   "modifiers": { "optional": ["any"] }
                 },
                 "to": [{ "shell_command": "open -a 'System Settings'" }],
+                "type": "basic"
+              },
+              {
+                "conditions": [
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "description": "Open Docker",
+                "from": {
+                  "key_code": "d",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "shell_command": "open -a 'Docker Desktop'" }],
+                "type": "basic"
+              },
+              {
+                "conditions": [
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "description": "Open Mail",
+                "from": {
+                  "key_code": "c",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "osascript -e 'tell application \"Mail\" to activate' -e 'tell application \"Mail\" to reopen' -e 'tell application \"System Events\" to tell process \"Mail\" to keystroke \"0\" using command down'"
+                  }
+                ],
                 "type": "basic"
               }
             ]
@@ -156,10 +238,35 @@
             "description": "Windows",
             "manipulators": [
               {
-                "description": "Fullscreen",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Command Tab",
+                "from": {
+                  "key_code": "left_command",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "key_code": "tab",
+                    "modifiers": ["left_command"]
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "conditions": [
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "description": "Fullscreen",
                 "from": {
                   "key_code": "return_or_enter",
                   "modifiers": { "optional": ["any"] }
@@ -172,10 +279,14 @@
                 "type": "basic"
               },
               {
-                "description": "Left Half",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Left Half",
                 "from": {
                   "key_code": "left_arrow",
                   "modifiers": { "optional": ["any"] }
@@ -188,10 +299,14 @@
                 "type": "basic"
               },
               {
-                "description": "Right Half",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Right Half",
                 "from": {
                   "key_code": "right_arrow",
                   "modifiers": { "optional": ["any"] }
@@ -204,10 +319,14 @@
                 "type": "basic"
               },
               {
-                "description": "Top Left",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Top Left",
                 "from": {
                   "key_code": "p",
                   "modifiers": { "optional": ["any"] }
@@ -220,10 +339,14 @@
                 "type": "basic"
               },
               {
-                "description": "Maximize",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Maximize",
                 "from": {
                   "key_code": "spacebar",
                   "modifiers": { "optional": ["any"] }
@@ -236,10 +359,14 @@
                 "type": "basic"
               },
               {
-                "description": "Top Right",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Top Right",
                 "from": {
                   "key_code": "open_bracket",
                   "modifiers": { "optional": ["any"] }
@@ -252,10 +379,14 @@
                 "type": "basic"
               },
               {
-                "description": "Bottom Left",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Bottom Left",
                 "from": {
                   "key_code": "semicolon",
                   "modifiers": { "optional": ["any"] }
@@ -268,10 +399,14 @@
                 "type": "basic"
               },
               {
-                "description": "Bottom Right",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Bottom Right",
                 "from": {
                   "key_code": "quote",
                   "modifiers": { "optional": ["any"] }
@@ -284,10 +419,14 @@
                 "type": "basic"
               },
               {
-                "description": "Next Display",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Next Display",
                 "from": {
                   "key_code": "right_command",
                   "modifiers": { "optional": ["any"] }
@@ -300,31 +439,56 @@
                 "type": "basic"
               },
               {
-                "description": "Hyper + Right Option → app next window",
                 "conditions": [
-                  { "type": "variable_if", "name": "hyper", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Hyper + Left Option → app next window",
                 "from": {
                   "key_code": "left_option",
                   "modifiers": { "optional": ["any"] }
                 },
                 "to": [
                   {
-                    "key_code": "grave_accent_and_tilde",
-                    "modifiers": ["left_control"]
-                  },
-                  {
-                    "key_code": "equal_sign",
-                    "modifiers": ["left_command", "left_shift"]
+                    "key_code": "f7",
+                    "modifiers": ["left_command", "fn"]
                   }
                 ],
                 "type": "basic"
               },
               {
-                "description": "Smaller",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Hyper + Right Option → app expose",
+                "from": {
+                  "key_code": "left_control",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "key_code": "down_arrow",
+                    "modifiers": ["left_control"]
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "conditions": [
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "description": "Smaller",
                 "from": {
                   "key_code": "equal_sign",
                   "modifiers": { "optional": ["any"] }
@@ -337,10 +501,14 @@
                 "type": "basic"
               },
               {
-                "description": "Larger",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Larger",
                 "from": {
                   "key_code": "hyphen",
                   "modifiers": { "optional": ["any"] }
@@ -353,10 +521,14 @@
                 "type": "basic"
               },
               {
-                "description": "First Two Thirds",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "First Two Thirds",
                 "from": {
                   "key_code": "right_shift",
                   "modifiers": { "optional": ["any"] }
@@ -369,10 +541,14 @@
                 "type": "basic"
               },
               {
-                "description": "Last Two Thirds",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Last Two Thirds",
                 "from": {
                   "key_code": "down_arrow",
                   "modifiers": { "optional": ["any"] }
@@ -385,10 +561,14 @@
                 "type": "basic"
               },
               {
-                "description": "First third",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "First third",
                 "from": {
                   "key_code": "comma",
                   "modifiers": { "optional": ["any"] }
@@ -401,10 +581,14 @@
                 "type": "basic"
               },
               {
-                "description": "Center third",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Center third",
                 "from": {
                   "key_code": "period",
                   "modifiers": { "optional": ["any"] }
@@ -417,10 +601,14 @@
                 "type": "basic"
               },
               {
-                "description": "Last third",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Last third",
                 "from": {
                   "key_code": "slash",
                   "modifiers": { "optional": ["any"] }
@@ -438,10 +626,14 @@
             "description": "Workspaces",
             "manipulators": [
               {
-                "description": "Open karabiner elements config",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open karabiner elements config",
                 "from": {
                   "key_code": "0",
                   "modifiers": { "optional": ["any"] }
@@ -454,17 +646,83 @@
                 "type": "basic"
               },
               {
-                "description": "Open projects in terminal",
                 "conditions": [
-                  { "name": "hyper", "type": "variable_if", "value": 1 }
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
                 ],
+                "description": "Open projects in terminal",
                 "from": {
                   "key_code": "3",
                   "modifiers": { "optional": ["any"] }
                 },
                 "to": [
+                  { "shell_command": "open -a Terminal ~/Documents/Code" }
+                ],
+                "type": "basic"
+              },
+              {
+                "conditions": [
                   {
-                    "shell_command": "open -a Terminal ~/Documents/Code"
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "description": "SSH into server",
+                "from": {
+                  "key_code": "4",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "osascript -e 'tell application \"Terminal\" to do script \"ssh koti\"' -e 'tell application \"Terminal\" to activate'"
+                  }
+                ],
+                "type": "basic"
+              }
+            ]
+          },
+          {
+            "description": "System commands",
+            "manipulators": [
+              {
+                "conditions": [
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "description": "Toggle Dark Mode",
+                "from": {
+                  "key_code": "f1",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [
+                  {
+                    "shell_command": "osascript -e 'tell app \"System Events\" to tell appearance preferences to set dark mode to not dark mode'"
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "conditions": [
+                  {
+                    "name": "hyper",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "description": "Sleep",
+                "from": {
+                  "key_code": "escape"
+                },
+                "to": [
+                  {
+                    "shell_command": "pmset sleepnow"
                   }
                 ],
                 "type": "basic"
@@ -473,50 +731,32 @@
           }
         ]
       },
+      "name": "Default profile",
+      "selected": true,
       "simple_modifications": [
         {
           "from": { "key_code": "grave_accent_and_tilde" },
-          "to": [{ "key_code": "non_us_backslash", "modifiers": ["any"] }]
+          "to": [
+            {
+              "key_code": "non_us_backslash",
+              "modifiers": ["any"]
+            }
+          ]
         },
         {
           "from": { "key_code": "non_us_backslash" },
-          "to": [{ "key_code": "grave_accent_and_tilde", "modifiers": ["any"] }]
-        }
-      ],
-      "devices": [
-        {
-          "identifiers": {
-            "is_keyboard": true,
-            "is_pointing_device": true,
-            "product_id": 6985,
-            "vendor_id": 6940
-          },
-          "ignore": false,
-          "is_ide_device": true,
-          "is_keyboard": true,
-          "product_id": 6985,
-          "simple_modifications": [
+          "to": [
             {
-              "from": { "key_code": "left_command" },
-              "to": [{ "key_code": "left_option" }]
-            },
-            {
-              "from": { "key_code": "left_option" },
-              "to": [{ "key_code": "left_command" }]
-            },
-            {
-              "from": { "key_code": "right_command" },
-              "to": [{ "key_code": "right_option" }]
-            },
-            {
-              "from": { "key_code": "right_option" },
-              "to": [{ "key_code": "right_command" }]
+              "key_code": "grave_accent_and_tilde",
+              "modifiers": ["any"]
             }
           ]
+        },
+        {
+          "from": { "pointing_button": "button4" },
+          "to": [{ "key_code": "right_control" }]
         }
       ],
-      "name": "Default profile",
-      "selected": true,
       "virtual_hid_keyboard": { "keyboard_type_v2": "iso" }
     }
   ]
